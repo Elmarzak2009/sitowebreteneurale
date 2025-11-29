@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronia | Teoria Semplificata</title>
+    
+    <style>
+        :root {
+            --colore-primario: #007bff; 
+            --colore-secondario: #17a2b8;
+            --colore-sfondo: #f8f9fa;
+            --colore-testo: #343a40;
+            --colore-acceso: #ffc107; 
+            --colore-spento: #adb5bd;
+        }
+
+        /* Stile Generale e Reset */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--colore-sfondo);
+            color: var(--colore-testo);
+        }
+
+        /* HEADER e NAVIGAZIONE */
+        header {
+            background: var(--colore-primario);
+            color: white;
+            padding: 1.5em 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--colore-secondario);
+            text-decoration: underline;
+        }
+
+        /* CONTENUTO PRINCIPALE */
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--colore-primario);
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Tabelle (Pagina 1) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        table th, table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background-color: #f1f3f5;
+            color: var(--colore-testo);
+        }
+
+        /* Formula Matematica */
+        .formula {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .formula math {
+            font-size: 1.2em;
+        }
+
+        /* SIMULATORE (Stili necessari anche nelle altre pagine) */
+        .simulatore-container {
+            text-align: center;
+            padding: 30px;
+            border: 2px dashed var(--colore-secondario);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .input-group {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            margin-left: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            width: 70px;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: var(--colore-primario);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Visualizzazione Lampadina */
+        #output-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        #lampadina {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 30px auto;
+            border: 5px solid var(--colore-testo);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .spenta {
+            background-color: var(--colore-spento);
+        }
+
+        .accesa {
+            background-color: var(--colore-acceso);
+            box-shadow: 0 0 30px var(--colore-acceso), 0 0 60px rgba(255, 193, 7, 0.6); 
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 1.5em 0;
+            background: var(--colore-testo);
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+    </head>
+<body>
+    <header>
+        <h1>Neuronia: Il Neurone Decisore</h1>
+        <nav>
+            <a href="index.html" class="active">Teoria Semplificata</a> |
+            <a href="simulatore.html">Simulatore Interattivo</a> |
+            <a href="storia.html">La Città di Neuronia</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>💡 Cos'è un Neurone Artificiale?</h2>
+        <p>Un **neurone artificiale** (o *perceptron*) è l'unità di elaborazione fondamentale delle reti neurali. Simula un neurone biologico: riceve segnali (input), li elabora matematicamente e produce un unico risultato in uscita (output). La sua funzione è prendere una **semplice decisione**.</p>
+        
+        
+
+        <h3>📌 I Termini Chiave</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Termine</th>
+                    <th>Spiegazione</th>
+                    <th>Simbolo Matematico</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Input** (Ingresso)</td>
+                    <td>I dati numerici (es. 0 o 1) che alimentano il neurone. Sono gli stimoli.</td>
+                    <td>$x$</td>
+                </tr>
+                <tr>
+                    <td>**Peso** (Weight)</td>
+                    <td>Un valore che indica l'importanza di un dato *input* per la decisione finale.</td>
+                    <td>$w$</td>
+                </tr>
+                <tr>
+                    <td>**Bias / Soglia**</td>
+                    <td>Un valore costante che sposta la funzione di attivazione. Agisce come un "livello minimo di attivazione" necessario.</td>
+                    <td>$b$</td>
+                </tr>
+                <tr>
+                    <td>**Somma Ponderata**</td>
+                    <td>Il cuore del calcolo: la somma di tutti gli Input moltiplicati per i rispettivi Pesi, più il Bias.</td>
+                    <td>$z = \sum (x_i \cdot w_i) + b$</td>
+                </tr>
+                <tr>
+                    <td>**Funzione di Attivazione**</td>
+                    <td>La regola finale (a gradino) che trasforma la Somma Ponderata nell'Output binario (0 o 1).</td>
+                    <td>$f(z)$</td>
+                </tr>
+                <tr>
+                    <td>**Output** (Uscita)</td>
+                    <td>Il risultato finale del neurone: 1 (Acceso) o 0 (Spento).</td>
+                    <td>$y$</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p class="formula">La formula completa è:</p>
+        $$y = f(\sum_i (x_i \cdot w_i) + b)$$
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Progetto di [Il Tuo Nome] | Compito 5</p>
+    </footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronia | Simulatore Interattivo</title>
+    
+    <style>
+        :root {
+            --colore-primario: #007bff; 
+            --colore-secondario: #17a2b8;
+            --colore-sfondo: #f8f9fa;
+            --colore-testo: #343a40;
+            --colore-acceso: #ffc107; 
+            --colore-spento: #adb5bd;
+        }
+
+        /* Stile Generale e Reset */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--colore-sfondo);
+            color: var(--colore-testo);
+        }
+
+        /* HEADER e NAVIGAZIONE */
+        header {
+            background: var(--colore-primario);
+            color: white;
+            padding: 1.5em 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--colore-secondario);
+            text-decoration: underline;
+        }
+
+        /* CONTENUTO PRINCIPALE */
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--colore-primario);
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* SIMULATORE */
+        .simulatore-container {
+            text-align: center;
+            padding: 30px;
+            border: 2px dashed var(--colore-secondario);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .input-group {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            margin-left: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            width: 70px;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: var(--colore-primario);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Visualizzazione Lampadina */
+        #output-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        #lampadina {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 30px auto;
+            border: 5px solid var(--colore-testo);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .spenta {
+            background-color: var(--colore-spento);
+        }
+
+        .accesa {
+            background-color: var(--colore-acceso);
+            box-shadow: 0 0 30px var(--colore-acceso), 0 0 60px rgba(255, 193, 7, 0.6); 
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 1.5em 0;
+            background: var(--colore-testo);
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+    </head>
+<body>
+    <header>
+        <h1>Neuronia: Il Neurone Decisore</h1>
+        <nav>
+            <a href="index.html">Teoria Semplificata</a> |
+            <a href="simulatore.html" class="active">Simulatore Interattivo</a> |
+            <a href="storia.html">La Città di Neuronia</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>🤖 Simulatore del Neurone Logico AND</h2>
+        <p>Questo neurone è configurato per eseguire l'operazione logica **AND**. Si **ACCENDE** (Output = 1) solo quando **entrambi** gli Input sono 1. Inserisci 0 o 1 per testarlo.</p>
+
+        <div class="simulatore-container">
+            <div class="input-group">
+                <label for="input1">Input 1:</label>
+                <input type="number" id="input1" min="0" max="1" value="0">
+            </div>
+
+            <div class="input-group">
+                <label for="input2">Input 2:</label>
+                <input type="number" id="input2" min="0" max="1" value="0">
+            </div>
+
+            <button onclick="calcolaNeurone()">Calcola Risultato</button>
+
+            <div id="output-container">
+                <h3>Risultato (Output):</h3>
+                <p id="risultato-testo">Inserisci i valori e clicca su Calcola.</p>
+                <div id="lampadina" class="spenta"></div> 
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Progetto di [Il Tuo Nome] | Compito 5</p>
+    </footer>
+
+    <script>
+        /**
+         * Logica per il neurone Perceptron, implementando la funzione logica AND.
+         */
+        function calcolaNeurone() {
+            // 1. Parametri fissi del Neurone (AND Gate):
+            const peso1 = 0.5;
+            const peso2 = 0.5;
+            const bias = -0.75; // La soglia è posta in modo che solo 0.5+0.5 superi l'attivazione
+
+            // 2. Acquisizione degli Input 
+            const input1 = parseInt(document.getElementById('input1').value) || 0;
+            const input2 = parseInt(document.getElementById('input2').value) || 0;
+
+            // Controllo di validità
+            if ((input1 !== 0 && input1 !== 1) || (input2 !== 0 && input2 !== 1)) {
+                document.getElementById('risultato-testo').textContent = "ERRORE: Inserisci solo i valori 0 o 1.";
+                document.getElementById('lampadina').className = 'spenta';
+                return;
+            }
+
+            // 3. Calcolo della Somma Ponderata (z)
+            const sommaPonderata = (input1 * peso1) + (input2 * peso2) + bias;
+
+            // 4. Funzione di Attivazione (a Gradino)
+            let output;
+            if (sommaPonderata > 0) {
+                output = 1; 
+            } else {
+                output = 0; 
+            }
+
+            // 5. Visualizzazione del Risultato
+            const lampadina = document.getElementById('lampadina');
+            const risultatoTesto = document.getElementById('risultato-testo');
+
+            if (output === 1) {
+                risultatoTesto.textContent = `Output: 1 (ACCESO!). Somma Ponderata Netta: ${sommaPonderata.toFixed(2)}`;
+                lampadina.className = 'accesa';
+            } else {
+                risultatoTesto.textContent = `Output: 0 (SPENTO). Somma Ponderata Netta: ${sommaPonderata.toFixed(2)}`;
+                lampadina.className = 'spenta';
+            }
+        }
+    </script>
+    </body>
+</html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronia | La Città</title>
+    
+    <style>
+        :root {
+            --colore-primario: #007bff; 
+            --colore-secondario: #17a2b8;
+            --colore-sfondo: #f8f9fa;
+            --colore-testo: #343a40;
+            --colore-acceso: #ffc107; 
+            --colore-spento: #adb5bd;
+        }
+
+        /* Stile Generale e Reset */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--colore-sfondo);
+            color: var(--colore-testo);
+        }
+
+        /* HEADER e NAVIGAZIONE */
+        header {
+            background: var(--colore-primario);
+            color: white;
+            padding: 1.5em 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--colore-secondario);
+            text-decoration: underline;
+        }
+
+        /* CONTENUTO PRINCIPALE */
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--colore-primario);
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 1.5em 0;
+            background: var(--colore-testo);
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+    </head>
+<body>
+    <header>
+        <h1>Neuronia: Il Neurone Decisore</h1>
+        <nav>
+            <a href="index.html">Teoria Semplificata</a> |
+            <a href="simulatore.html">Simulatore Interattivo</a> |
+            <a href="storia.html" class="active">La Città di Neuronia</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>🏘️ Benvenuti nella Città di Neuronia</h2>
+        <p>Neuronia è una metropoli futuristica il cui tessuto urbano è composto interamente da circuiti di decisione. Ogni incrocio, ogni semaforo, è un **neurone** in attesa di segnali. Raccontiamo la storia del neurone **Deciso**, situato all'incrocio critico delle Forniture Logiche.</p>
+        
+        
+
+        <h3>Deciso e i Criteri di Attivazione</h3>
+        
+        <p>Il neurone **Deciso** è configurato per lanciare il rifornimento automatico (Output = Acceso) solo se due condizioni sono soddisfatte. Questi sono i due flussi di dati che arrivano a Deciso:</p>
+        <ul>
+            <li>**Input 1 - Viale Materiali (Peso 0.5):** Porta l'informazione che i materiali sono **disponibili**.</li>
+            <li>**Input 2 - Viale Manodopera (Peso 0.5):** Porta l'informazione che gli operai sono **pronti**.</li>
+        </ul>
+        
+        <p>Deciso ha un protocollo interno molto rigido, rappresentato dalla sua **Soglia (Bias: -0.75)**. La soglia è posta in alto per evitare sprechi.</p>
+
+        <blockquote>
+            Il messaggio è chiaro: "Luce verde e rifornimento solo se c'è **Materiale (1)** *E* c'è **Manodopera (1)**." Se arriva solo un segnale (ad esempio 0.5 - 0.75 = -0.25) o nessun segnale, il livello di attivazione non viene superato e Deciso resta spento. Solo quando riceve entrambi i segnali (0.5 + 0.5 - 0.75 = 0.25), la soglia viene superata e la lampadina del rifornimento si accende!
+        </blockquote>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Progetto di [Il Tuo Nome] | Compito 5</p>
+    </footer>
+</body>
+</html>
